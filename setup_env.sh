@@ -127,7 +127,7 @@ if [ -d "${THIRDPARTY_DIR}/lib/pkgconfig" ]; then
     fi
 else
     info "thirdparty SDK not found at ${THIRDPARTY_DIR}"
-    info "Populate it by copying Weston 12 + IVI 2.3.2 artifacts from a build host."
+    info "Run 'repo sync' to update the sdk repository."
     THIRDPARTY_OK=false
 fi
 
@@ -154,7 +154,7 @@ if [ "${#ALL_MISSING[@]}" -gt 0 ]; then
     done
 fi
 if [ "$THIRDPARTY_OK" != true ]; then
-    echo -e "  ${YELLOW}Third-party SDK (weston/wayland/IVI) needs to be copied.${NC}"
+    echo -e "  ${YELLOW}Third-party SDK (weston/wayland/IVI) not found. Run 'repo sync' to update the sdk repository.${NC}"
 fi
 
 # Non-interactive check mode → exit here

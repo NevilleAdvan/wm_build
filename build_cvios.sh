@@ -15,9 +15,13 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 SOURCE_DIR="${REPO_ROOT}/src/windowsmanager"
+THIRDPARTY_DIR="${REPO_ROOT}/sdk/thirdparty/weston"
 
 BUILD_TYPE="${1:-Debug}"
 BUILD_DIR="${2:-${SCRIPT_DIR}/output}"
+
+# --- PKG_CONFIG_PATH: prefer thirdparty SDK, fall back to system -----------
+export PKG_CONFIG_PATH="${THIRDPARTY_DIR}/lib/pkgconfig:${THIRDPARTY_DIR}/share/pkgconfig${PKG_CONFIG_PATH:+:${PKG_CONFIG_PATH}}"
 
 # --- Sanity checks ---------------------------------------------------------
 if [ ! -d "${SOURCE_DIR}" ]; then
@@ -37,10 +41,11 @@ echo ""
 echo "=========================================="
 echo "  Build Configuration"
 echo "=========================================="
-echo "  Source dir:  ${SOURCE_DIR}"
-echo "  Build dir:   ${BUILD_DIR}"
-echo "  Build type:  ${BUILD_TYPE}"
-echo "  SDK path:    ${REPO_ROOT}/sdk/cvios"
+echo "  Source dir:     ${SOURCE_DIR}"
+echo "  Build dir:      ${BUILD_DIR}"
+echo "  Build type:     ${BUILD_TYPE}"
+echo "  SDK (cvios):    ${REPO_ROOT}/sdk/cvios"
+echo "  SDK (thirdparty): ${THIRDPARTY_DIR}"
 echo "=========================================="
 echo ""
 

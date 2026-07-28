@@ -59,15 +59,7 @@ cmake -S "${SOURCE_DIR}" -B "${BUILD_DIR}" \
     -DCMAKE_INSTALL_PREFIX="${WM_INSTALL_PREFIX}" \
     -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 
-cmake --build "${BUILD_DIR}" --parallel "$(nproc)" \
-    --target wm_common wm_window wm_ui wm-daemon wm-navibar wm-ctl wm-trans wm-transition || true
-
-echo ""
-echo "------------------------------------------"
-echo "  Note: wm-bg / wm-statusbar / wm-testapp /"
-echo "  wm-window-test require cvi-lib-servicefw"
-echo "  SDK (not bundled), skipped."
-echo "------------------------------------------"
+cmake --build "${BUILD_DIR}" --parallel "$(nproc)"
 
 # --- Install to output/windowsmanager/ ------------------------------------
 echo ""

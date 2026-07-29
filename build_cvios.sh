@@ -44,6 +44,9 @@ done
 # --- PKG_CONFIG_PATH -------------------------------------------------------
 export PKG_CONFIG_PATH="${THIRDPARTY_DIR}/lib/pkgconfig:${THIRDPARTY_DIR}/share/pkgconfig${PKG_CONFIG_PATH:+:${PKG_CONFIG_PATH}}"
 
+# --- Pass REPO_ROOT to CMake for path resolution ---------------------------
+export REPO_ROOT
+
 # --- Sanity checks ---------------------------------------------------------
 if [ ! -d "${SRC_ROOT}" ]; then
     echo "[ERROR] Source root not found: ${SRC_ROOT}"
